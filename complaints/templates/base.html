@@ -1,0 +1,79 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CivicTrack | Citizen Complaint Portal{% endblock %}</title>
+
+<link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <h1>🏛️ CivicTrack</h1>
+            <p>Citizen Complaint Management System</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if user.is_authenticated %}
+
+<a href="{% url 'home' %}#dashboard">Dashboard</a>
+
+            <a href="{% url 'submit_complaint' %}">
+                Submit Complaint
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 CivicTrack. All Rights Reserved.</p>
+        <p>Making Cities Better Through Citizen Participation.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint - CivicTrack</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CivicTrack</h1>
+        <p>Your Voice, Our Responsibility</p>
+    </header>
+
+    <main>
+
+        <div class="form-container">
+
+            <h2>Submit Your Complaint</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Submit Complaint</button>
+            </form>
+
+            <a href="{% url 'home' %}">Back to Home</a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CivicTrack. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

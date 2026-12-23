@@ -1,0 +1,177 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Details - CivicTrack</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CivicTrack</h2>
+        <a href="{% url 'home' %}">Home</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>Complaint Details</h1>
+        <p class="subtitle">Complete information about your complaint</p>
+
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="complaint-card">
+
+            <h2>{{ complaint.title }}</h2>
+
+            <p><strong>Complaint ID:</strong> #{{ complaint.id }}</p>
+
+            <p><strong>Citizen Name:</strong> {{ complaint.citizen_name }}</p>
+
+            <p><strong>Category:</strong> {{ complaint.category }}</p>
+
+            <p><strong>Location:</strong> {{ complaint.location }}</p>
+
+            <p><strong>Description:</strong> {{ complaint.description }}</p>
+
+            <!-- COMPLAINT STATUS -->
+
+            <p>
+                <strong>Status:</strong>
+
+                {% if complaint.status == 'Pending' %}
+                    <span class="status pending">Pending</span>
+
+                {% elif complaint.status == 'In Progress' %}
+                    <span class="status in-progress">In Progress</span>
+
+                {% elif complaint.status == 'Resolved' %}
+                    <span class="status resolved">Resolved</span>
+
+                {% else %}
+                    <span class="status">{{ complaint.status }}</span>
+                {% endif %}
+            </p>
+
+            <!-- COMPLAINT PROGRESS TRACKER -->
+
+            <h3>Complaint Progress</h3>
+
+            <div class="progress-tracker">
+
+                <div class="progress-step active">
+                    <div class="circle">1</div>
+                    <p>Pending</p>
+                </div>
+
+                <div class="progress-line {% if complaint.status == 'In Progress' or complaint.status == 'Resolved' %}completed{% endif %}">
+                </div>
+
+                <div class="progress-step {% if complaint.status == 'In Progress' or complaint.status == 'Resolved' %}active{% endif %}">
+                    <div class="circle">2</div>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="progress-line {% if complaint.status == 'Resolved' %}completed{% endif %}">
+                </div>
+
+                <div class="progress-step {% if complaint.status == 'Resolved' %}active{% endif %}">
+                    <div class="circle">3</div>
+                    <p>Resolved</p>
+                </div>
+
+            </div>
+
+            <!-- ADMIN REMARKS -->
+
+            <h3>Admin Remarks</h3>
+
+            <div class="admin-remarks">
+
+                {% if complaint.admin_remarks %}
+                    <p>{{ complaint.admin_remarks }}</p>
+                {% else %}
+                    <p>No remarks added by the administrator yet.</p>
+                {% endif %}
+
+            </div>
+
+            <!-- REOPEN COMPLAINT -->
+
+            {% if complaint.status == 'Resolved' %}
+
+                <h3>Complaint Reopening</h3>
+
+                {% if complaint.reopen_requested %}
+
+                    <p class="message">
+                        Your reopening request has been submitted.
+                    </p>
+
+                    <p>
+                        <strong>Your Reason:</strong>
+                        {{ complaint.reopen_reason }}
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Is your problem still not fixed?
+                        You can request to reopen this complaint.
+                    </p>
+
+                    <form method="POST"
+                          action="{% url 'reopen_complaint' complaint.id %}">
+
+                        {% csrf_token %}
+
+                        <label for="reopen_reason">
+                            Reason for reopening:
+                        </label>
+
+                        <textarea
+                            id="reopen_reason"
+                            name="reopen_reason"
+                            rows="4"
+                            required
+                            placeholder="Explain why your complaint needs to be reopened..."
+                        ></textarea>
+
+                        <button type="submit" class="back-button">
+                            Request to Reopen Complaint
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% endif %}
+
+            <!-- SUBMITTED DATE -->
+
+            <p>
+                <strong>Submitted On:</strong>
+                {{ complaint.created_at|date:"d-m-Y" }}
+            </p>
+
+        </div>
+
+        <a href="{% url 'my_complaints' %}" class="back-button">
+            Back to My Complaints
+        </a>
+
+    </div>
+
+</body>
+</html>
