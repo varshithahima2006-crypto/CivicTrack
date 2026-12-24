@@ -60,3 +60,6 @@ CivicTrack is a web-based Citizen Complaint Management System developed using Py
 
 ## Author
 CivicTrack Project
+## Dashboard Screenshot
+
+![CivicTrack Dashboard](screenshots/dashboard.png)
