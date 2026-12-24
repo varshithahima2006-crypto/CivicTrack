@@ -63,3 +63,6 @@ CivicTrack Project
 ## Dashboard Screenshot
 
 ![CivicTrack Dashboard](screenshots/dashboard.png)
+## Dashboard Preview
+
+![CivicTrack Dashboard](screenshots/dashboard.png.jpg)
